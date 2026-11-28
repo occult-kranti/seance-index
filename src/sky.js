@@ -1,8 +1,8 @@
 /* ══════════════════════════════════════════════════════════════
    Procedural night sky — WebGL fragment shader.
    FBM volumetric-style cloud bands drifting slowly, a glowing
-   crescent moon upper-right, twinkling hash stars. Pauses when
-   off-screen; static frame under prefers-reduced-motion.
+   crescent moon upper-right, twinkling hash stars. Cursor parallax
+   eases the whole sky. Pauses off-screen; static frame on reduced motion.
    ══════════════════════════════════════════════════════════════ */
 (function () {
   const canvas = document.getElementById('sky');
@@ -18,7 +18,7 @@
 
   const FRAG = `
     precision mediump float;
-    uniform vec2 u_res; uniform float u_t;
+    uniform vec2 u_res; uniform float u_t; uniform vec2 u_mouse;
 
     float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
     float noise(vec2 p){
@@ -34,7 +34,8 @@
     }
 
     void main(){
-      vec2 uv = gl_FragCoord.xy / u_res;
+      /* subtle cursor parallax on the whole sky */
+      vec2 uv = (gl_FragCoord.xy - u_mouse * 0.03 * u_res) / u_res;
       vec2 asp = vec2(u_res.x / u_res.y, 1.0);
 
       /* night gradient — deep indigo base, lifted horizon */
@@ -101,6 +102,16 @@
 
   const uRes = gl.getUniformLocation(prog, 'u_res');
   const uT = gl.getUniformLocation(prog, 'u_t');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  /* cursor parallax: normalized -1..1, eased */
+  let mx = 0, my = 0, tx = 0, ty = 0;
+  if (!reduced) {
+    window.addEventListener('pointermove', (e) => {
+      tx = (e.clientX / window.innerWidth) * 2 - 1;
+      ty = (e.clientY / window.innerHeight) * 2 - 1;
+    }, { passive: true });
+  }
 
   let visible = true, raf = null, start = performance.now();
   const io = new IntersectionObserver((en) => {
@@ -120,8 +131,11 @@
 
   function frame(t) {
     resize();
+    mx += (tx - mx) * 0.04;   // ease toward cursor target
+    my += (ty - my) * 0.04;
     gl.uniform2f(uRes, canvas.width, canvas.height);
     gl.uniform1f(uT, t);
+    gl.uniform2f(uMouse, mx, -my);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 

@@ -73,6 +73,7 @@
 
 <!-- ── Orders of being ───────────────────────────────────────── -->
 <section class="orders" id="orders">
+  <p class="ghost-title" aria-hidden="true">ORDERS</p>
   <div class="section-head">
     <p class="section-eyebrow">Classification</p>
     <h2 class="section-title">Orders of Being</h2>
@@ -83,13 +84,30 @@
 
 <!-- ── Constellation map ─────────────────────────────────────── -->
 <section class="map" id="map">
+  <p class="ghost-title" aria-hidden="true">STARS</p>
   <div class="section-head">
     <p class="section-eyebrow">Spatial index</p>
     <h2 class="section-title">The Constellation</h2>
     <p class="section-lede">Each star is a claimed entity, tethered to the hub of its order. Hover a star to name it; select a hub to filter the registry.</p>
   </div>
-  <div class="map-frame">
-    <svg id="constellation" viewBox="0 0 1200 860" role="img" aria-label="Constellation map of 243 channeled entities grouped into eight orders"></svg>
+  <div class="map-cols">
+    <div class="map-frame">
+      <svg id="constellation" viewBox="0 0 1200 860" role="img" aria-label="Constellation map of 243 channeled entities grouped into eight orders"></svg>
+    </div>
+    <aside class="map-side">
+      <div class="map-side-card" id="map-side">
+        <p class="map-side-eyebrow">Dossier</p>
+        <h3 class="map-side-name" id="ms-name">Select a star</h3>
+        <p class="map-side-nature" id="ms-nature">Hover any point of light to read the entity's record, or select an order hub to filter the registry.</p>
+        <dl id="ms-rows">
+          <div class="map-side-row"><dt>Order</dt><dd id="ms-order">—</dd></div>
+          <div class="map-side-row"><dt>Medium</dt><dd id="ms-medium">—</dd></div>
+          <div class="map-side-row"><dt>Began</dt><dd id="ms-began">—</dd></div>
+          <div class="map-side-row"><dt>Era</dt><dd id="ms-era">—</dd></div>
+        </dl>
+        <p class="map-side-hint" id="ms-hint">The full catalogue lives below.</p>
+      </div>
+    </aside>
   </div>
   <div class="map-tip" id="map-tip" role="status" aria-live="polite"></div>
 </section>
@@ -97,6 +115,7 @@
 
 <!-- ── Timeline & analytics ──────────────────────────────────── -->
 <section class="chron" id="timeline">
+  <p class="ghost-title" aria-hidden="true">CHRONICLE</p>
   <div class="section-head">
     <p class="section-eyebrow">Chronology</p>
     <h2 class="section-title">When the Voices Began</h2>
@@ -131,6 +150,7 @@
 
 <!-- ── Registry table ────────────────────────────────────────── -->
 <section class="registry" id="registry">
+  <p class="ghost-title" aria-hidden="true">REGISTRY</p>
   <div class="section-head">
     <p class="section-eyebrow">The archive proper</p>
     <h2 class="section-title">Registry</h2>
@@ -171,6 +191,7 @@
 
 <!-- ── Field notes ───────────────────────────────────────────── -->
 <section class="notes" id="notes">
+  <p class="ghost-title" aria-hidden="true">NOTES</p>
   <div class="notes-inner">
     <p class="section-eyebrow dark">Field notes</p>
     <h2 class="notes-title">reading the archive</h2>
