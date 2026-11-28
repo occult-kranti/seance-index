@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Practitioner Directory — The Séance Index</title>
+<meta name="description" content="Active channeled entities on YouTube with bookable services or a website — a dashboard of who's live, reachable, and open for business.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231a2038'/%3E%3Ccircle cx='21' cy='11' r='6' fill='%23e8d9b0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="src/styles.css">
+<style>
+.dash-hero{ padding:140px clamp(20px,5vw,72px) 60px; }
+.dash-eyebrow{ font-family:var(--mono); font-size:10px; letter-spacing:2.5px; text-transform:uppercase; color:var(--p-gold-1); margin:0 0 14px; }
+.dash-title{ font-family:var(--serif); font-weight:500; font-size:clamp(38px,6vw,72px); line-height:1.02; margin:0 0 14px; }
+.dash-sub{ color:var(--fg-dim); max-width:64ch; margin:0; }
+.stat-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1px; background:var(--line);
+  border:1px solid var(--line); margin:44px 0 0; }
+.stat-cell{ background:var(--bg-raise); padding:22px 20px; }
+.stat-cell .n{ font-family:var(--serif); font-size:clamp(30px,4vw,44px); color:var(--fg); line-height:1; }
+.stat-cell .n.accent{ color:#3ef2c8; }
+.stat-cell .l{ font-family:var(--mono); font-size:9.5px; letter-spacing:1.5px; text-transform:uppercase; color:var(--fg-dim); margin-top:8px; }
+.viz-grid{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(16px,2vw,28px); padding:0 clamp(20px,5vw,72px); }
+.viz-card{ border:1px solid var(--line); background:var(--bg-raise); padding:clamp(18px,2.5vw,30px); }
+.viz-card h3{ font-family:var(--serif); font-weight:500; font-size:clamp(20px,2.4vw,28px); margin:0 0 4px; }
+.viz-card p{ font-family:var(--mono); font-size:10px; letter-spacing:1px; text-transform:uppercase; color:var(--fg-dim); margin:0 0 18px; }
+.viz-card svg{ display:block; width:100%; height:auto; }
+.funnel-lab{ font-family:var(--mono); font-size:11px; fill:var(--fg); }
+.dir-head{ display:flex; flex-wrap:wrap; gap:16px 28px; align-items:flex-end; justify-content:space-between; padding:0 clamp(20px,5vw,72px); margin-bottom:8px; }
+.dir-count{ font-family:var(--mono); font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:var(--fg-dim); }
+.dir-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; padding:20px clamp(20px,5vw,72px) 40px; }
+.dir-card{ border:1px solid var(--line); background:var(--bg-raise); padding:20px 20px 18px; display:flex; flex-direction:column; gap:10px;
+  transition:border-color .16s, transform .16s; }
+.dir-card:hover{ border-color:var(--p-gold-1); transform:translateY(-3px); }
+.dir-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+.dir-name{ font-family:var(--serif); font-weight:500; font-size:19px; line-height:1.15; margin:0; }
+.dir-name a{ color:inherit; text-decoration:none; border-bottom:1px dashed oklch(100% 0 0 / 0.25); }
+.dir-name a:hover{ color:var(--p-gold-2); }
+.dir-glyph{ flex:none; width:18px; height:18px; margin-top:2px; }
+.dir-medium{ font-family:var(--mono); font-size:11px; color:var(--fg-dim); }
+.dir-tags{ display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; }
+.dir-tag{ font-family:var(--mono); font-size:8.5px; letter-spacing:1px; text-transform:uppercase; padding:4px 8px; border:1px solid var(--line); color:var(--fg-dim); }
+.dir-tag.web{ border-color:#3ef2c8; color:#3ef2c8; }
+.dir-tag.svc{ border-color:#ffb84d; color:#ffb84d; }
+.dir-search{ width:100%; background:transparent; border:0; border-bottom:1px solid var(--line); color:var(--fg);
+  font-family:var(--mono); font-size:14px; padding:12px 2px; }
+.dir-search:focus{ outline:none; border-bottom-color:var(--p-gold-1); }
+.dir-tools{ flex:1 1 260px; max-width:520px; }
+@media (max-width:760px){ .viz-grid{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="index.html">SÉANCE&nbsp;INDEX</a>
+  <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+  <nav class="site-nav" id="site-nav" aria-label="Sections">
+    <a class="nav-link" href="index.html">Registry</a>
+    <a class="nav-link" href="index.html#map">Map</a>
+    <a class="nav-link" href="index.html#timeline">Timeline</a>
+    <a class="nav-link" href="dashboard.html" aria-current="page">Directory</a>
+  </nav>
+</header>
+
+<section class="dash-hero">
+  <p class="dash-eyebrow">Practitioner Directory</p>
+  <h1 class="dash-title">Live, Reachable &amp; Open for Business</h1>
+  <p class="dash-sub">Of the 243 catalogued voices, these are the ones you can actually reach today: currently active, present on YouTube, and offering either a bookable service or a dedicated website. This is the working marketplace of the phenomenon.</p>
+  <div class="stat-grid" id="stat-grid"></div>
+</section>
+
+<section class="viz-grid" aria-label="Charts">
+  <div class="viz-card">
+    <h3>The Funnel</h3>
+    <p>From all catalogued voices down to the reachable few</p>
+    <svg id="funnel" viewBox="0 0 640 320" role="img" aria-label="Funnel from all entities to active practitioners"></svg>
+  </div>
+  <div class="viz-card">
+    <h3>By Order</h3>
+    <p>Where the reachable practitioners sit</p>
+    <svg id="bycat" viewBox="0 0 640 320" role="img" aria-label="Directory counts by order"></svg>
+  </div>
+</section>
+
+<section id="directory">
+  <div class="dir-head" style="margin-top:56px;">
+    <div>
+      <p class="dash-eyebrow">The Directory</p>
+      <h2 class="dash-title" style="font-size:clamp(28px,4vw,44px);">Practitioners</h2>
+    </div>
+    <div class="dir-tools">
+      <label class="visually-hidden" for="dir-search">Search the directory</label>
+      <input type="search" id="dir-search" class="dir-search" placeholder="Search entity or medium…">
+    </div>
+  </div>
+  <p class="dir-count" id="dir-count" style="padding:0 clamp(20px,5vw,72px);"></p>
+  <div class="dir-grid" id="dir-grid"></div>
+</section>
+
+<footer class="site-footer" style="margin-top:40px;">
+  <p class="footer-giant" aria-hidden="true">REACH</p>
+  <div class="footer-meta">
+    <p>PRACTITIONER DIRECTORY — a view onto The Séance Index. Entries document claimed channels and their public storefronts.</p>
+    <p class="footer-fine">Active = ongoing channel. Services/website = a bookable offering or dedicated site found during research.</p>
+    <a class="nav-link to-top" href="index.html">← Back to the registry</a>
+  </div>
+</footer>
+
+<script src="src/data.js"></script>
+<script src="dashboard-data.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>
