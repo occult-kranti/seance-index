@@ -182,6 +182,12 @@
 
         const show = () => {
           tip.innerHTML = `<strong>${escapeHtml(e.entity)}</strong> — ${escapeHtml(e.nature)} · medium: ${escapeHtml(e.channelers)}`;
+          const n = document.getElementById('ms-name'); if (n) n.textContent = e.entity;
+          const nt = document.getElementById('ms-nature'); if (nt) nt.textContent = e.nature;
+          const mo = document.getElementById('ms-order'); if (mo) mo.textContent = hub.name;
+          const mm = document.getElementById('ms-medium'); if (mm) mm.textContent = e.channelers;
+          const mb = document.getElementById('ms-began'); if (mb) mb.textContent = e.start < 0 ? 'c. ' + Math.abs(e.start) + ' BCE' : e.start;
+          const me = document.getElementById('ms-era'); if (me) me.textContent = e.era;
         };
         g.addEventListener('mouseenter', show);
         g.addEventListener('focus', show);
