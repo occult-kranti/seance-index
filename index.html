@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Séance Index — A Registry of Channeled Entities</title>
+<meta name="description" content="A museum-style index of 243 channeled entities — extraterrestrials, ascended masters, archangels, gods and spirit guides — and the mediums who speak for them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231a2038'/%3E%3Ccircle cx='21' cy='11' r='6' fill='%23e8d9b0'/%3E%3Ccircle cx='10' cy='22' r='1.4' fill='%23c4c3ff'/%3E%3Ccircle cx='6' cy='12' r='1' fill='%23c4c3ff'/%3E%3Ccircle cx='14' cy='7' r='0.9' fill='%23c4c3ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+
+<!-- ── Museum announcement modal ─────────────────────────────── -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-card">
+    <p class="modal-eyebrow">Museum Department · Est. 2026</p>
+    <h2 class="modal-title" id="modal-title">The Registry<br>of Voices</h2>
+    <p class="modal-body">You are entering an index of <strong>243 claimed channeled entities</strong> — extraterrestrials, ascended masters, archangels, gods and spirit guides — catalogued with the mediums who speak for them. Every entry documents a <em>claim</em>, not a verified being.</p>
+    <button class="btn btn-primary" data-close-modal>Enter the archive</button>
+    <p class="modal-foot">Catalogue compiled November 2026 · YouTube &amp; private archives</p>
+  </div>
+</div>
+
+<!-- ── Fixed header ──────────────────────────────────────────── -->
+<header class="site-header" id="site-header">
+  <a class="brand" href="#top" aria-label="The Séance Index — home">SÉANCE&nbsp;INDEX</a>
+  <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+  <nav class="site-nav" id="site-nav" aria-label="Sections">
+    <a class="nav-link" href="#orders">Orders</a>
+    <a class="nav-link" href="#map">Map</a>
+    <a class="nav-link" href="#timeline">Timeline</a>
+    <a class="nav-link" href="#registry">Registry</a>
+    <a class="nav-link" href="#notes">Notes</a>
+  </nav>
+</header>
+
+<!-- ── Hero: procedural night sky ────────────────────────────── -->
+<section class="hero" id="top">
+  <div class="hero-sky" aria-hidden="true">
+    <canvas id="sky"></canvas>
+  </div>
+  <p class="hero-coord coord-tl">51.4769° N · 0.0005° W<br>GREENWICH MERIDIAN</p>
+  <p class="hero-coord coord-br">CAT. NO. 001–243<br>8 ORDERS OF BEING</p>
+  <div class="hero-inner">
+    <p class="hero-eyebrow reveal">An index of channeled entities &amp; their mediums</p>
+    <h1 class="hero-title" id="hero-title" aria-label="The Séance Index">
+      <span class="ht-line" data-text="THE">THE</span>
+      <span class="ht-line ht-gold" data-text="SÉANCE">SÉANCE</span>
+      <span class="ht-line" data-text="INDEX">INDEX</span>
+    </h1>
+    <p class="hero-sub reveal">From the séance rooms of 1870 to the livestream channels of today — every ET, master, archangel, god and guide that a medium has claimed to speak for, gathered into one archive.</p>
+    <div class="hero-stats reveal" role="list">
+      <div class="stat" role="listitem"><span class="stat-n" data-count="243">0</span><span class="stat-l">entities catalogued</span></div>
+      <div class="stat" role="listitem"><span class="stat-n" data-count="8">0</span><span class="stat-l">orders of being</span></div>
+      <div class="stat" role="listitem"><span class="stat-n" data-count="156">0</span><span class="stat-l">years of voices</span></div>
+    </div>
+    <div class="hero-cta reveal">
+      <a class="btn btn-primary" href="#registry">Open the registry</a>
+      <a class="btn btn-ghost" href="#notes">Read field notes</a>
+    </div>
+  </div>
+  <p class="hero-scrollhint" aria-hidden="true">SCROLL</p>
+</section>
+
+<!-- ── Transmission marquee ──────────────────────────────────── -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marquee-track"></div>
+</div>
+
+<!-- ── Orders of being ───────────────────────────────────────── -->
+<section class="orders" id="orders">
+  <div class="section-head">
+    <p class="section-eyebrow">Classification</p>
+    <h2 class="section-title">Orders of Being</h2>
+    <p class="section-lede">Every voice in the archive is filed under one of eight orders. Select an order to filter the registry below.</p>
+  </div>
+  <ul class="order-list" id="order-list"></ul>
+</section>
+
+<!-- ── Constellation map ─────────────────────────────────────── -->
+<section class="map" id="map">
+  <div class="section-head">
+    <p class="section-eyebrow">Spatial index</p>
+    <h2 class="section-title">The Constellation</h2>
+    <p class="section-lede">Each star is a claimed entity, tethered to the hub of its order. Hover a star to name it; select a hub to filter the registry.</p>
+  </div>
+  <div class="map-frame">
+    <svg id="constellation" viewBox="0 0 1200 860" role="img" aria-label="Constellation map of 243 channeled entities grouped into eight orders"></svg>
+  </div>
+  <div class="map-tip" id="map-tip" role="status" aria-live="polite"></div>
+</section>
+
+
+<!-- ── Timeline & analytics ──────────────────────────────────── -->
+<section class="chron" id="timeline">
+  <div class="section-head">
+    <p class="section-eyebrow">Chronology</p>
+    <h2 class="section-title">When the Voices Began</h2>
+    <p class="section-lede">Each mark is the year a claimed channeling era opened — from ancient goddess traditions and the 1871 séance room to today's livestream. Hover a mark to name the voice; select one to find its registry entry.</p>
+  </div>
+  <div class="chron-frame">
+    <div class="chron-legend" id="chron-legend"></div>
+    <div class="chron-scroll">
+      <svg id="timeline-svg" viewBox="0 0 1200 620" role="img" aria-label="Timeline scatter of when each channeled entity first appeared, grouped by order"></svg>
+    </div>
+  </div>
+  <div class="map-tip" id="chron-tip" role="status" aria-live="polite"></div>
+
+  <div class="plots">
+    <div class="plot-block">
+      <h3 class="plot-title">Decade Heat Map</h3>
+      <p class="plot-sub">New voices per decade, by order — darker cell, busier decade.</p>
+      <div class="heat-scroll"><svg id="heatmap-svg" viewBox="0 0 1200 420" role="img" aria-label="Heat map of entity counts by order and decade"></svg></div>
+    </div>
+    <div class="plot-block">
+      <h3 class="plot-title">The Markets</h3>
+      <p class="plot-sub">Where the transmissions are sold or published — YouTube dominates the modern era.</p>
+      <svg id="market-svg" viewBox="0 0 1200 380" role="img" aria-label="Bar chart of platforms carrying channeled messages"></svg>
+    </div>
+    <div class="plot-block">
+      <h3 class="plot-title">Accumulation</h3>
+      <p class="plot-sub">Cumulative catalogue over time — the curve steepens sharply after the internet arrives.</p>
+      <svg id="growth-svg" viewBox="0 0 1200 340" role="img" aria-label="Line chart of cumulative entities over time"></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ── Registry table ────────────────────────────────────────── -->
+<section class="registry" id="registry">
+  <div class="section-head">
+    <p class="section-eyebrow">The archive proper</p>
+    <h2 class="section-title">Registry</h2>
+  </div>
+  <div class="registry-tools">
+    <button class="filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="filter-panel">Filters</button>
+    <label class="search-wrap">
+      <span class="visually-hidden">Search the registry</span>
+      <input type="search" id="search" class="search" placeholder="Search entity, medium, origin…" autocomplete="off">
+    </label>
+    <div class="filter-panel" id="filter-panel">
+      <div class="chips" id="chips" role="group" aria-label="Filter by order"></div>
+    </div>
+  </div>
+  <p class="registry-count" id="registry-count" aria-live="polite"></p>
+  <div class="table-scroll">
+    <table class="registry-table">
+      <thead>
+        <tr>
+          <th class="col-no" scope="col"><button class="th-btn" data-sort="no" aria-label="Sort by catalogue number">№ <span class="sort-ind" data-for="no"></span></button></th>
+          <th scope="col"><button class="th-btn" data-sort="entity" aria-label="Sort by entity name">Entity / Being <span class="sort-ind" data-for="entity"></span></button></th>
+          <th scope="col">Order</th>
+          <th scope="col">Claimed nature</th>
+          <th scope="col">Channeler / Medium</th>
+          <th scope="col">Era</th>
+          <th scope="col" class="col-plat">Platforms</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div class="empty" id="empty" hidden>
+      <p class="empty-title">No voices answer.</p>
+      <p class="empty-sub">Adjust the search or clear the order filter.</p>
+      <button class="btn btn-ghost-dark" id="clear-filters">Clear filters</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── Field notes ───────────────────────────────────────────── -->
+<section class="notes" id="notes">
+  <div class="notes-inner">
+    <p class="section-eyebrow dark">Field notes</p>
+    <h2 class="notes-title">reading the archive</h2>
+
+    <div class="note-block">
+      <h3 class="note-h">what is being catalogued here</h3>
+      <p>Channeling — in psychologist Jon Klimo's standard definition — is "the communication of information to or through a physically embodied human being from a source… on some other level or dimension of reality." The practice runs in an unbroken line from Victorian séance rooms (Leonora Piper, Stainton Moses) through the UFO-contact era (George Van Tassel's Ashtar, 1952) to today's YouTube-native mediums selling galactic transmissions at $11.11 an episode.</p>
+    </div>
+
+    <div class="note-block">
+      <h3 class="note-h">the evidentiary standing</h3>
+      <p>None of it has survived controlled testing. A British Psychological Society experiment found that self-identified mediums "demonstrated no mediumistic ability" under laboratory conditions, and no channeled corpus has ever produced verifiable information that would authenticate its claimed source. This archive therefore catalogues <em>claims and their public footprints</em> — a cultural record, not a bestiary of real beings.</p>
+    </div>
+
+    <div class="note-block">
+      <h3 class="note-h">recurring transmissions</h3>
+      <p>Across rival cosmologies the messages converge on shared themes, notably around sexuality: pornography framed as "leaked" creative energy; kinks read as trauma or past-life residue; dominance and submission classified as "negative polarity" (the Ra Material, Session 31); and porn as a "reptilian control agenda" in Galactic Federation channels. The full analysis lives in the companion research report.</p>
+    </div>
+
+    <div class="note-block">
+      <h3 class="note-h">principal archives consulted</h3>
+      <p class="note-sources">
+        <a href="https://en.wikipedia.org/wiki/Category:Channelled_entities" target="_blank" rel="noopener">Wikipedia — Channelled entities</a>
+        <a href="https://galacticchannelings.com/english/" target="_blank" rel="noopener">Galactic Channelings archive</a>
+        <a href="https://swaruu.org" target="_blank" rel="noopener">Swaruu.org transcripts</a>
+        <a href="https://www.lawofone.info" target="_blank" rel="noopener">Law of One sessions</a>
+        <a href="https://www.magiminiland.org/RJBs/Channels.html" target="_blank" rel="noopener">Notable Metaphysical Channels</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ────────────────────────────────────────────────── -->
+<footer class="site-footer">
+  <p class="footer-giant" aria-hidden="true">VOICES</p>
+  <div class="footer-meta">
+    <p>THE SÉANCE INDEX — catalogue of claimed channeled entities, compiled November 2026 from public YouTube channels and private archives.</p>
+    <p class="footer-fine">Entries document claims, not verified beings. For cultural and research use.</p>
+    <a class="nav-link to-top" href="#top">Back to the surface ↑</a>
+  </div>
+</footer>
+
+<script src="src/data.js"></script>
+<script src="src/sky.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
